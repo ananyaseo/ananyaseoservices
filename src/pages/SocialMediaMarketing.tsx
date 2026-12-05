@@ -446,10 +446,10 @@ const SocialMediaMarketing = () => {
             <Phone size={18} /> Call: 9845038936
           </a>
           <a
-            href="mailto:anand@ananyaseo.com"
+            href="mailto:sales@ananyaseo.com"
             className="inline-flex items-center gap-2 border-2 border-navy-foreground/50 text-navy-foreground px-8 py-4 rounded-md font-semibold hover:bg-navy-foreground/10 transition-all text-lg"
           >
-            <Mail size={18} /> Email: anand@ananyaseo.com
+            <Mail size={18} /> Email: sales@ananyaseo.com
           </a>
         </div>
       </div>
