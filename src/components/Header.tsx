@@ -44,6 +44,7 @@ const navItems: NavItem[] = [
         heading: "SEO Services",
         links: [
           { label: "SEO Services", href: "/search-engine-optimization" },
+          { label: "Generative Engine Optimization (GEO)", href: "/generative-engine-optimization-bangalore" },
           { label: "Google Penalty Recovery", href: "/google-penalty-recovery" },
           { label: "Digital Marketing for Nonprofits", href: "/digital-marketing-nonprofits" },
         ],

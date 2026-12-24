@@ -22,6 +22,7 @@ import TajMahalChronicles from "./pages/TajMahalChronicles";
 import VideoProduction from "./pages/VideoProduction";
 import AffordableWebsiteDevelopment from "./pages/AffordableWebsiteDevelopment";
 import DeckPrint from "./pages/DeckPrint";
+import GenerativeEngineOptimization from "./pages/GenerativeEngineOptimization";
 
 // Blog post pages - Page 1
 import SeoBangalore2026 from "./pages/blog/SeoBangalore2026";
@@ -83,6 +84,7 @@ export const AppRoutes = () => (
     <Route path="/about-us" element={<AboutUs />} />
     <Route path="/microfinance-consulting" element={<MicrofinanceConsulting />} />
     <Route path="/search-engine-optimization" element={<SeoServices />} />
+    <Route path="/generative-engine-optimization-bangalore" element={<GenerativeEngineOptimization />} />
     <Route path="/ppc-advertising" element={<PpcAdvertising />} />
     <Route path="/social-media-marketing" element={<SocialMediaMarketing />} />
     <Route path="/video-production" element={<VideoProduction />} />
