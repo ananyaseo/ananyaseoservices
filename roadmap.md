@@ -4,3 +4,4 @@
 - [x] Deck exports: PowerPoint (.pptx via pptxgenjs) and PDF (/deck-print print route)
 - [x] Deck v2: logo on slide 1, footer on every slide, larger slide area on light background, bigger text, fixed PowerPoint export (invalid content-type entries removed)
 - [ ] Deploy to Vercel and verify Google reads the static HTML (user action — push/publish)
+- [ ] Add GEO services page under SEO navigation and a GEO feature directly below the SEO section on home; use open-source imagery.
