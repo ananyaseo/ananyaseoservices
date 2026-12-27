@@ -1,4 +1,6 @@
-import { CheckCircle, Search, Share2, MousePointerClick, FileText, Code } from "lucide-react";
+import { Link } from "react-router-dom";
+import { CheckCircle, Search, Share2, MousePointerClick, FileText, Code, Bot } from "lucide-react";
+import geoImg from "@/assets/geo/google-rankings-to-ai-citations.png.asset.json";
 import seoImg from "@/assets/seo-services.jpg";
 import socialImg from "@/assets/social-media.jpg";
 import ppcImg from "@/assets/ppc-advertising.jpg";
@@ -27,6 +29,27 @@ const services = [
     itemTextClass: "text-foreground",
     btnClass: "bg-primary text-primary-foreground",
     link: "/search-engine-optimization",
+  },
+  {
+    id: "geo",
+    icon: Bot,
+    title: "Generative Engine Optimization (GEO) Services in Bangalore",
+    description: "Get Your Business Cited in Google AI Overviews, ChatGPT and Other AI Search Platforms. Turn AI search visibility into brand awareness, credibility and qualified traffic.",
+    items: [
+      "AI Search Visibility Audit",
+      "AI-Ready Content Optimization",
+      "Entity SEO, E-E-A-T and Structured Data",
+      "Technical SEO and Website Accessibility",
+      "Digital Authority and Off-Site Brand Mentions",
+    ],
+    image: geoImg.url,
+    imageRight: false,
+    bgClass: "bg-muted",
+    textClass: "text-foreground",
+    descClass: "text-foreground/90",
+    itemTextClass: "text-foreground",
+    btnClass: "bg-primary text-primary-foreground",
+    link: "/generative-engine-optimization-bangalore",
   },
   {
     id: "smm",
@@ -143,12 +166,12 @@ const ServicesSection = () => (
                   </li>
                 ))}
               </ul>
-              <a
-                href={service.link}
+              <Link
+                to={service.link}
                 className={`inline-flex items-center gap-2 ${service.btnClass} px-6 py-3 rounded-md font-semibold hover:brightness-110 transition-all`}
               >
-                Read More
-              </a>
+                {service.id === "geo" ? "Explore GEO Services" : "Read More"}
+              </Link>
             </div>
             <div className="flex-1">
               <img

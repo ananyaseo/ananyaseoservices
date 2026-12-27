@@ -7,6 +7,7 @@ import { vitePrerenderPlugin } from "vite-prerender-plugin";
 const prerenderRoutes = [
   "/",
   "/search-engine-optimization",
+  "/generative-engine-optimization-bangalore",
   "/ppc-advertising",
   "/social-media-marketing",
   "/video-production",

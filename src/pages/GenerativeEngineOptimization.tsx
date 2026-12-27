@@ -1,101 +1,565 @@
+import { Link } from "react-router-dom";
 import { useSEO } from "@/hooks/use-seo";
 import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ArrowRight, Bot, CheckCircle2, FileSearch, Globe2, Link2, Search, ShieldCheck, Wrench } from "lucide-react";
-import heroImage from "@/assets/seo-page-hero.jpg";
+import { ArrowRight } from "lucide-react";
+import heroImage from "@/assets/geo/google-rankings-to-ai-citations.png.asset.json";
+import comparisonImage from "@/assets/geo/seo-geo.jpeg.asset.json";
 import andhraScreenshot from "@/assets/geo/andhra-donations.jpg.asset.json";
 import donationScreenshot from "@/assets/geo/donation-india.jpg.asset.json";
 import guideScreenshot from "@/assets/geo/donation-guide.jpg.asset.json";
-import campaignScreenshot from "@/assets/geo/fundraising-ideas.jpg.asset.json";
 
+type ContentBlock = { kind: string; text: string; items?: string[]; rows?: string[][] };
+// Wording and order transcribed from the supplied GEO services document.
+const sections: { title: string; blocks: ContentBlock[] }[] = [
+  {
+    "title": "Get Your Business Cited in Google AI Overviews, ChatGPT and Other AI Search Platforms",
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "Turn AI search visibility into brand awareness, credibility and qualified traffic."
+      },
+      {
+        "kind": "p",
+        "text": "The way people discover businesses, products and organisations is changing. Instead of relying only on traditional Google search results, people increasingly ask AI-powered platforms such as Google AI Overviews, ChatGPT, Gemini and Perplexity for recommendations, explanations and solutions."
+      },
+      {
+        "kind": "p",
+        "text": "When someone asks an AI platform to recommend a digital marketing agency, identify a reliable NGO or find a service provider in Bangalore, does your website get mentioned or cited?"
+      },
+      {
+        "kind": "p",
+        "text": "If your brand is missing from these AI-generated answers, you could be missing valuable opportunities to reach potential customers, donors and decision-makers."
+      },
+      {
+        "kind": "p",
+        "text": "At Ananya SEO Services, Bangalore, we combine over 15 years of SEO and digital marketing experience with emerging Generative Engine Optimization (GEO) techniques to help businesses and nonprofits improve their visibility across traditional search engines and AI-powered discovery platforms."
+      },
+      {
+        "kind": "p",
+        "text": "Our approach is practical, data-driven and focused on measurable results rather than promises of guaranteed AI rankings."
+      }
+    ]
+  },
+  {
+    "title": "What is Generative Engine Optimization (GEO)?",
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "Generative Engine Optimization (GEO) is the process of improving a website's content, technical accessibility, authority and online presence so that AI-powered search experiences can discover, understand and potentially reference its information in generated answers."
+      },
+      {
+        "kind": "p",
+        "text": "Unlike traditional SEO, which primarily focuses on improving visibility in search engine results, GEO also considers how information is selected, summarized and cited in AI-generated responses."
+      },
+      {
+        "kind": "p",
+        "text": "Key areas include:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "AI Citations and Brand Mentions: Improving the likelihood that relevant website pages and brand information are referenced in AI-generated answers.",
+          "Entity Recognition and Trust: Establishing clear information about your organization, expertise, location, services and credentials.",
+          "Answer-Focused Content: Creating useful, well-structured content that directly answers the questions your potential customers are asking.",
+          "Topical Authority: Developing comprehensive and trustworthy information around the subjects in which your organization wants to be recognized.",
+          "Digital Reputation and Authority: Building credible third-party references, mentions and relevant backlinks."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "GEO builds on good SEO fundamentals. It is not a substitute for technical SEO, quality content or an established online reputation."
+      }
+    ]
+  },
+  {
+    "title": "Our Generative Engine Optimization Services",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "1. AI Search Visibility Audit"
+      },
+      {
+        "kind": "p",
+        "text": "We assess your website's existing visibility in AI-powered search experiences and identify opportunities to improve it."
+      },
+      {
+        "kind": "p",
+        "text": "Our audit examines:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "Google AI Overviews and AI Mode visibility using available Google Search Console data.",
+          "Existing brand mentions and citations in selected AI platforms.",
+          "Pages that are already attracting AI search impressions.",
+          "Content gaps and opportunities to answer relevant customer questions.",
+          "Competitor visibility and potential citation opportunities."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "We establish a baseline and recommend practical improvements."
+      },
+      {
+        "kind": "h3",
+        "text": "2. AI-Ready Content Optimization"
+      },
+      {
+        "kind": "p",
+        "text": "AI systems need to understand the subject, context and credibility of your content."
+      },
+      {
+        "kind": "p",
+        "text": "We optimize existing website pages and develop new content using:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "Clear headings and logical content structure.",
+          "Direct answers to relevant questions.",
+          "Factual information, statistics and supporting references.",
+          "Useful comparisons, examples and explanatory tables.",
+          "Topic clusters and semantically related content.",
+          "Relevant FAQs based on actual customer search intent."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "Our emphasis is on creating genuinely useful content for people, which also makes it easier for search engines and AI systems to interpret."
+      },
+      {
+        "kind": "h3",
+        "text": "3. Entity SEO, E-E-A-T and Structured Data"
+      },
+      {
+        "kind": "p",
+        "text": "AI systems need reliable information to understand who is publishing content and why that source should be trusted."
+      },
+      {
+        "kind": "p",
+        "text": "We strengthen your website's entity signals through:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "Consistent organization and brand information.",
+          "Author profiles and demonstrable professional experience.",
+          "Verified business and organizational credentials.",
+          "Relevant Organization, Person, Service and LocalBusiness structured data, where appropriate.",
+          "Links to authoritative external profiles and references.",
+          "Consistent business information across relevant online platforms."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "For nonprofits, we also emphasize registration details, charitable credentials, transparency, programme information and verifiable impact."
+      },
+      {
+        "kind": "h3",
+        "text": "4. Technical SEO and Website Accessibility"
+      },
+      {
+        "kind": "p",
+        "text": "Your website needs to be discoverable, crawlable and properly indexed before it can benefit from AI search visibility."
+      },
+      {
+        "kind": "p",
+        "text": "Our technical optimization includes:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "Search engine crawling and indexing checks.",
+          "Sitemap and canonical URL corrections.",
+          "Mobile usability and page performance.",
+          "HTML rendering and content accessibility.",
+          "Internal linking and website architecture.",
+          "Technical errors affecting search visibility."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "We follow established technical SEO practices to make important website information accessible to search engines."
+      },
+      {
+        "kind": "h3",
+        "text": "5. Digital Authority and Off-Site Brand Mentions"
+      },
+      {
+        "kind": "p",
+        "text": "AI-generated answers may draw upon information from multiple sources across the web."
+      },
+      {
+        "kind": "p",
+        "text": "We help strengthen your digital presence through:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "Relevant industry and business directory listings.",
+          "Credible third-party website mentions.",
+          "Relevant editorial and resource links.",
+          "Consistent organization and brand information.",
+          "Quality backlink development.",
+          "Reputation and authority-building activities."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "The focus is on relevant, genuine references rather than acquiring backlinks simply to increase link counts."
+      }
+    ]
+  },
+  {
+    "title": "GEO Case Study: SERUDS India – 18,839 Google AI Feature Impressions in 28 Days",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "How Ananya SEO's ongoing SEO work helped a grassroots nonprofit gain visibility in Google's generative AI search experiences."
+      },
+      {
+        "kind": "p",
+        "text": "Client: SERUDS India – serudsindia.org"
+      },
+      {
+        "kind": "p",
+        "text": "Reporting period: November 23 – December 20, 2026"
+      },
+      {
+        "kind": "p",
+        "text": "Data source: Google Search Console – Generative AI Performance Report."
+      },
+      {
+        "kind": "p",
+        "text": "SERUDS India is a nonprofit organization working with disadvantaged children, elderly people, women and underserved communities in Andhra Pradesh."
+      },
+      {
+        "kind": "p",
+        "text": "Ananya SEO has supported SERUDS's digital presence, website SEO and Google Ad Grants activities for over 15 years."
+      },
+      {
+        "kind": "p",
+        "text": "Our work has included improving the organization's website content, strengthening its search visibility, developing relevant programme information and supporting its online fundraising presence."
+      },
+      {
+        "kind": "h3",
+        "text": "The GEO opportunity"
+      },
+      {
+        "kind": "p",
+        "text": "As AI-powered search experiences became more prominent, we began examining how SERUDS's website content was appearing in Google's generative AI features."
+      },
+      {
+        "kind": "p",
+        "text": "The objective was to understand whether the organization's informational and donation-related pages were gaining visibility beyond conventional organic search results."
+      },
+      {
+        "kind": "h3",
+        "text": "Verified Google Search Console results"
+      },
+      {
+        "kind": "p",
+        "text": "The following figures represent SERUDS's performance in Google's generative AI search features during the 28-day reporting period."
+      },
+      {
+        "kind": "table",
+        "text": "",
+        "rows": [
+          [
+            "Performance metric",
+            "Results"
+          ],
+          [
+            "AI feature impressions",
+            "18,839"
+          ],
+          [
+            "Clicks from AI features",
+            "249"
+          ],
+          [
+            "Average click-through rate",
+            "1.32%"
+          ],
+          [
+            "Pages receiving AI feature impressions",
+            "248*"
+          ],
+          [
+            "Countries represented",
+            "156*"
+          ]
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "Page and country figures should be interpreted according to the corresponding Search Console report dimensions."
+      },
+      {
+        "kind": "p",
+        "text": "What these results demonstrate: SERUDS's website information was being surfaced in Google's generative AI search experiences across a wide range of subjects and geographical markets."
+      },
+      {
+        "kind": "h3",
+        "text": "Examples of SERUDS citations in Google AI Overviews"
+      },
+      {
+        "kind": "p",
+        "text": "SERUDS content has also appeared as a cited source in Google AI Overview answers to relevant questions."
+      },
+      {
+        "kind": "p",
+        "text": "Examples include:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "Orphanage donations and support for disadvantaged children in India.",
+          "Finding NGOs and charitable organizations in Andhra Pradesh.",
+          "Practical items that people can donate to orphanages.",
+          "Donating old clothes and mobile phones to charitable organizations.",
+          "Information about supporting Indian charities from overseas."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "These examples demonstrate how useful, specific website content can create opportunities for nonprofits to be discovered when people are looking for information and ways to contribute."
+      },
+      {
+        "kind": "screenshots",
+        "text": ""
+      },
+      {
+        "kind": "h3",
+        "text": "Why the results matter"
+      },
+      {
+        "kind": "p",
+        "text": "An important observation from the Search Console data was that practical, action-oriented content attracted clicks from Google's AI features."
+      },
+      {
+        "kind": "p",
+        "text": "Some of the relevant donation-guide pages recorded CTRs ranging from 3.16% to 11.11% in the reported data."
+      },
+      {
+        "kind": "p",
+        "text": "This highlights an important GEO opportunity: AI visibility is valuable, but getting interested users to visit the website and take action is even more important."
+      },
+      {
+        "kind": "p",
+        "text": "For nonprofits, that action could be a donation, volunteer enquiry or programme-support request."
+      },
+      {
+        "kind": "p",
+        "text": "Note: These results represent Google Search generative AI performance. They should not be interpreted as independently measured traffic or citation performance across ChatGPT, Gemini or Perplexity."
+      }
+    ]
+  },
+  {
+    "title": "Why Choose Ananya SEO for GEO Services in Bangalore?",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "15+ Years of SEO and Digital Marketing Experience"
+      },
+      {
+        "kind": "p",
+        "text": "Ananya SEO has been helping businesses and nonprofit organizations improve their online visibility since 2009–2010."
+      },
+      {
+        "kind": "p",
+        "text": "Our experience spans SEO, Google Ads, Google Ad Grants, content optimization, website development and digital marketing."
+      },
+      {
+        "kind": "h3",
+        "text": "Practical Experience with Nonprofit SEO"
+      },
+      {
+        "kind": "p",
+        "text": "Our long-standing work with organizations such as SERUDS gives us practical experience in building online visibility for causes that depend on credibility, public trust and donor engagement."
+      },
+      {
+        "kind": "p",
+        "text": "We understand that nonprofit SEO requires more than traffic generation. It requires communicating impact, demonstrating accountability and connecting people with meaningful opportunities to contribute."
+      },
+      {
+        "kind": "h3",
+        "text": "Data-Driven GEO Strategy"
+      },
+      {
+        "kind": "p",
+        "text": "We use available Google Search Console reporting, website analytics and structured research to evaluate AI search visibility."
+      },
+      {
+        "kind": "p",
+        "text": "We focus on measurable indicators such as impressions, clicks, CTR, indexed pages and observed AI citations."
+      },
+      {
+        "kind": "h3",
+        "text": "SEO and GEO Working Together"
+      },
+      {
+        "kind": "p",
+        "text": "We do not recommend abandoning conventional SEO in favour of GEO."
+      },
+      {
+        "kind": "p",
+        "text": "Strong technical SEO, useful content, relevant backlinks, topical authority and a credible digital presence remain essential foundations for search visibility."
+      },
+      {
+        "kind": "p",
+        "text": "Our approach integrates these fundamentals with the changing ways people discover information through AI."
+      }
+    ]
+  },
+  {
+    "title": "Who Can Benefit from GEO Services?",
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "Our GEO services are relevant to:"
+      },
+      {
+        "kind": "list",
+        "text": "",
+        "items": [
+          "Small and Medium Businesses: Improve online discovery when potential customers ask AI platforms for product and service recommendations.",
+          "Startups: Establish brand visibility and topical authority in competitive markets.",
+          "Professional Services: Help consultants, agencies and service providers become more discoverable for relevant expertise and local searches.",
+          "Nonprofit Organizations and NGOs: Improve visibility for charitable programmes, donation opportunities and social-impact initiatives.",
+          "Educational Institutions: Strengthen the discoverability of courses, programmes and educational information."
+        ]
+      },
+      {
+        "kind": "p",
+        "text": "Whether you operate in Bangalore, elsewhere in India or serve international markets, we can develop a GEO strategy suited to your audience and business objectives."
+      }
+    ]
+  },
+  {
+    "title": "Frequently Asked Questions About Generative Engine Optimization",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "What is the difference between SEO and GEO?"
+      },
+      {
+        "kind": "p",
+        "text": "SEO focuses on improving visibility in conventional search engine results. GEO extends the approach to AI-powered search experiences, helping search systems understand and potentially reference your website content in generated answers. Both approaches complement each other."
+      },
+      {
+        "kind": "h3",
+        "text": "Can GEO help my website appear in Google AI Overviews?"
+      },
+      {
+        "kind": "p",
+        "text": "GEO can improve the quality, relevance, accessibility and credibility of your website content, creating better opportunities for it to be referenced in AI Overviews. However, Google does not guarantee inclusion or citation."
+      },
+      {
+        "kind": "h3",
+        "text": "Does GEO work for ChatGPT, Gemini and Perplexity?"
+      },
+      {
+        "kind": "p",
+        "text": "GEO strategies can help improve the discoverability and credibility of information across different AI platforms. However, each platform uses its own systems, sources and retrieval mechanisms. Results must be evaluated separately, and no agency can guarantee citations across all platforms."
+      },
+      {
+        "kind": "h3",
+        "text": "How do you measure GEO performance?"
+      },
+      {
+        "kind": "p",
+        "text": "We use available Google Search Console Generative AI Performance reports to measure impressions, clicks and CTR from Google AI Overviews and AI Mode. We also examine observed citations in selected AI platforms and use website analytics to assess resulting engagement."
+      },
+      {
+        "kind": "h3",
+        "text": "Is GEO suitable for small businesses and NGOs?"
+      },
+      {
+        "kind": "p",
+        "text": "Yes. Smaller organizations can benefit from clearly communicating their expertise, services, programmes and credibility. A focused content and authority strategy can help them compete for relevant discovery opportunities without relying entirely on large advertising budgets."
+      },
+      {
+        "kind": "h3",
+        "text": "How long does GEO take to show results?"
+      },
+      {
+        "kind": "p",
+        "text": "There is no fixed timeline. Results depend on the website's existing SEO foundation, content quality, competition, authority and the topics being targeted. We recommend establishing a baseline and monitoring progress over time."
+      }
+    ]
+  },
+  {
+    "title": "Get Your Website Ready for AI Search",
+    "blocks": [
+      {
+        "kind": "h3",
+        "text": "Is your business or nonprofit being discovered when people ask AI platforms relevant questions?"
+      },
+      {
+        "kind": "p",
+        "text": "Don't rely only on traditional search rankings. Explore how your website can improve its visibility in Google AI Overviews and other generative AI experiences."
+      },
+      {
+        "kind": "p",
+        "text": "Ananya SEO Services can assess your current search presence, identify content and authority gaps, and develop a practical SEO and GEO improvement plan."
+      },
+      {
+        "kind": "h3",
+        "text": "Contact Ananya SEO Services – Bangalore"
+      },
+      {
+        "kind": "p",
+        "text": "Let's make your website more discoverable, credible and useful in the evolving world of AI-powered search."
+      }
+    ]
+  }
+];
 const faqs = [
   {
-    question: "What is Generative Engine Optimization (GEO)?",
-    answer: "GEO improves a website's content, technical accessibility, expertise signals, and online presence so AI-powered search experiences can better discover and understand its information. It builds on good SEO; it does not replace it.",
+    "question": "What is the difference between SEO and GEO?",
+    "answer": "SEO focuses on improving visibility in conventional search engine results. GEO extends the approach to AI-powered search experiences, helping search systems understand and potentially reference your website content in generated answers. Both approaches complement each other."
   },
   {
-    question: "Can GEO guarantee that Google AI Overviews will cite my website?",
-    answer: "No. Google and other AI platforms choose what to show, and no agency can guarantee a citation, ranking, or timeline. GEO work focuses on making information useful, accessible, clear, and credible, then monitoring the available evidence.",
+    "question": "Can GEO help my website appear in Google AI Overviews?",
+    "answer": "GEO can improve the quality, relevance, accessibility and credibility of your website content, creating better opportunities for it to be referenced in AI Overviews. However, Google does not guarantee inclusion or citation."
   },
   {
-    question: "Does this service cover ChatGPT, Gemini, and Perplexity?",
-    answer: "We can review discoverability and observed mentions in selected platforms, but each platform uses its own systems and sources. The SERUDS results on this page refer to Google Search generative AI reporting and should not be read as measured performance across other platforms.",
+    "question": "Does GEO work for ChatGPT, Gemini and Perplexity?",
+    "answer": "GEO strategies can help improve the discoverability and credibility of information across different AI platforms. However, each platform uses its own systems, sources and retrieval mechanisms. Results must be evaluated separately, and no agency can guarantee citations across all platforms."
   },
   {
-    question: "How do you measure GEO performance?",
-    answer: "Where available, we review Google Search Console Generative AI Performance reports for impressions, clicks, and click-through rate. We can also document observed citations in selected search experiences and use website analytics to understand resulting engagement.",
+    "question": "How do you measure GEO performance?",
+    "answer": "We use available Google Search Console Generative AI Performance reports to measure impressions, clicks and CTR from Google AI Overviews and AI Mode. We also examine observed citations in selected AI platforms and use website analytics to assess resulting engagement."
   },
   {
-    question: "Is GEO useful for NGOs and small businesses?",
-    answer: "It can be useful when people search for your services, expertise, programmes, or ways to support your work. A focused strategy can improve how clearly your information is organized and discovered, while outcomes still depend on the website, topic, competition, and search platform.",
+    "question": "Is GEO suitable for small businesses and NGOs?",
+    "answer": "Yes. Smaller organizations can benefit from clearly communicating their expertise, services, programmes and credibility. A focused content and authority strategy can help them compete for relevant discovery opportunities without relying entirely on large advertising budgets."
   },
   {
-    question: "How long does GEO take to show results?",
-    answer: "There is no fixed timeline. Results depend on the site's SEO foundation, content, authority, competition, and the topics being targeted. We recommend setting a baseline and measuring progress over time.",
-  },
+    "question": "How long does GEO take to show results?",
+    "answer": "There is no fixed timeline. Results depend on the website's existing SEO foundation, content quality, competition, authority and the topics being targeted. We recommend establishing a baseline and monitoring progress over time."
+  }
 ];
-
-const services = [
-  {
-    icon: FileSearch,
-    title: "AI search visibility audit",
-    description: "Establish a baseline using available Search Console data, observed brand mentions, pages earning AI search impressions, and relevant content opportunities.",
-  },
-  {
-    icon: Bot,
-    title: "AI-ready content optimization",
-    description: "Make important pages useful and easy to interpret with clear headings, direct answers, supporting facts, examples, topic coverage, and relevant FAQs.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Entity, expertise & trust signals",
-    description: "Clarify who you are, what you do, where you work, and why your experience is relevant through consistent information and appropriate structured data.",
-  },
-  {
-    icon: Wrench,
-    title: "Technical SEO & accessibility",
-    description: "Review crawlability, indexing, sitemaps, canonical URLs, mobile usability, performance, internal links, and whether key content is accessible in HTML.",
-  },
-  {
-    icon: Link2,
-    title: "Relevant digital authority",
-    description: "Strengthen a credible online footprint with appropriate profiles, genuine third-party references, relevant directories, and quality link opportunities.",
-  },
-];
-
-const screenshotExamples = [
-  {
-    src: andhraScreenshot.url,
-    alt: "Google AI Mode query orphanage donation in Andhra Pradesh, showing SERUDS India as a cited organization",
-    query: "“orphanage donation in Andhra Pradesh”",
-    caption: "SERUDS appears among organizations in the AI answer, with a SERUDS source card alongside it.",
-  },
-  {
-    src: guideScreenshot.url,
-    alt: "Google AI Overview for best things to donate to an orphanage with SERUDS listed among sources",
-    query: "“best things to donate to an orphanage”",
-    caption: "The result shows practical donation guidance and SERUDS among the visible sources.",
-  },
-  {
-    src: donationScreenshot.url,
-    alt: "Google search for donate to an orphanage in India showing a SERUDS result and AI answer citation",
-    query: "“donate to an orphanage in India”",
-    caption: "SERUDS content is visible in the search example alongside the AI-generated answer.",
-  },
-  {
-    src: campaignScreenshot.url,
-    alt: "Google AI search for fundraising campaign name ideas with a SERUDS result card",
-    query: "“fundraising campaign name ideas”",
-    caption: "A separate search example displays a SERUDS charity event name ideas result.",
-  },
+const screenshots = [
+  { src: donationScreenshot.url, caption: "Google AI Overview citing SERUDS India for orphanage donation information" },
+  { src: guideScreenshot.url, caption: "SERUDS cited for practical donation guidance" },
+  { src: andhraScreenshot.url, caption: "SERUDS appearing as a source for NGO-related information" },
 ];
 
 const GenerativeEngineOptimization = () => {
   const seoSchemas = useSEO({
-    title: "Generative Engine Optimization (GEO) Services in Bangalore | Ananya SEO",
-    description: "GEO services in Bangalore for businesses and nonprofits. Improve AI search discoverability with useful content, technical SEO, trust signals, and measured case-study insights.",
+    title: "Generative Engine Optimization (GEO) Services in Bangalore – Ananya SEO",
+    description: "Turn AI search visibility into brand awareness, credibility and qualified traffic. GEO services in Bangalore with Ananya SEO and the SERUDS India case study.",
     url: "/generative-engine-optimization-bangalore",
     schemaData: {
       name: "Generative Engine Optimization (GEO) Services",
@@ -104,13 +568,8 @@ const GenerativeEngineOptimization = () => {
       url: "/generative-engine-optimization-bangalore",
     },
     additionalSchema: {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
+      "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
     },
     breadcrumbs: [
       { name: "Home", url: "/" },
@@ -118,201 +577,39 @@ const GenerativeEngineOptimization = () => {
       { name: "Generative Engine Optimization", url: "/generative-engine-optimization-bangalore" },
     ],
   });
-
   return (
     <div className="min-h-screen">
       {seoSchemas}
       <TopBar />
       <Header />
-
-      <section className="relative flex min-h-[440px] items-center overflow-hidden bg-navy text-center text-navy-foreground">
-        <img src={heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/70" />
-        <div className="container relative z-10 py-20">
-          <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90">
-            <Globe2 size={16} /> Search visibility for the AI era
-          </p>
-          <h1 className="mx-auto max-w-5xl font-heading text-4xl font-bold leading-tight text-white md:text-6xl">
-            Generative Engine Optimization (GEO) Services in Bangalore
-          </h1>
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-white/85 md:text-xl">
-            Make your expertise easier to discover in Google AI Overviews and other AI-powered search experiences—with practical work grounded in proven SEO fundamentals.
-          </p>
-          <a href="#seruds-case-study" className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:brightness-110">
-            View the SERUDS case study <ArrowRight size={18} />
-          </a>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-20">
-        <div className="container max-w-5xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.16em] text-primary">What GEO means</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-foreground md:text-4xl">Good SEO remains the foundation</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Generative Engine Optimization is the practice of improving a website’s content, technical accessibility, expertise signals, and online presence so AI-powered search experiences can discover and understand its information. It complements SEO; it is not a shortcut or a promise of inclusion in any generated answer.
-            </p>
+      <main>
+        <section aria-label="GEO services introduction" className="relative overflow-hidden bg-navy">
+          <img src={heroImage.url} alt="From Google Rankings to AI Citations: how GEO is changing digital discovery" className="block aspect-[1365/768] w-full object-contain" loading="eager" />
+          <div className="absolute inset-x-0 bottom-0 bg-navy/95 px-5 py-5 text-white md:px-12 md:py-8">
+            <h1 className="mx-auto max-w-6xl font-heading text-lg font-bold leading-tight sm:text-2xl md:text-4xl lg:text-5xl">Generative Engine Optimization (GEO) Services in Bangalore – Ananya SEO</h1>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              "Useful pages that answer real questions clearly",
-              "A technically accessible, well-organized website",
-              "Consistent information about your organization and expertise",
-              "Relevant topical coverage and trustworthy references",
-              "Measurement based on available reports and observed examples",
-              "An SEO strategy that serves people first",
-            ].map((item) => (
-              <div key={item} className="flex items-start gap-3 rounded-xl border border-border bg-card p-5 shadow-sm">
-                <CheckCircle2 className="mt-0.5 shrink-0 text-primary" size={20} />
-                <p className="font-medium leading-relaxed text-foreground">{item}</p>
+        </section>
+        {sections.map((section, sectionIndex) => (
+          <section key={section.title} id={sectionIndex === 3 ? "seruds-case-study" : undefined} className={`scroll-mt-24 py-12 md:py-16 ${sectionIndex % 2 ? "bg-muted/60" : "bg-background"}`}>
+            <div className="container max-w-5xl">
+              {sectionIndex === 2 && <img src={comparisonImage.url} alt="SEO and GEO: traditional search ranking and AI search citing are both essential" className="mx-auto mb-12 w-full rounded-xl shadow-lg" loading="lazy" />}
+              <h2 className="mb-8 font-heading text-3xl font-bold leading-tight text-foreground md:text-4xl">{section.title}</h2>
+              <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
+                {section.blocks.map((block, index) => {
+                  if (block.kind === "h3") return <h3 key={index} className="!mt-9 font-heading text-2xl font-bold leading-snug text-foreground">{block.text}</h3>;
+                  if (block.kind === "list") return <ul key={index} className="list-disc space-y-3 pl-6 marker:text-primary">{block.items?.map((item) => <li key={item}>{item}</li>)}</ul>;
+                  if (block.kind === "table") return <div key={index} className="overflow-x-auto rounded-xl border border-border"><table className="w-full text-left"><thead className="bg-navy text-white"><tr>{block.rows?.[0].map((cell) => <th key={cell} scope="col" className="p-4">{cell}</th>)}</tr></thead><tbody>{block.rows?.slice(1).map((row) => <tr key={row[0]} className="border-t border-border odd:bg-muted/60">{row.map((cell) => <td key={cell} className="p-4">{cell}</td>)}</tr>)}</tbody></table></div>;
+                  if (block.kind === "screenshots") return <div key={index} className="grid gap-6 md:grid-cols-2">{screenshots.map((image) => <figure key={image.src} className="overflow-hidden rounded-xl border border-border bg-card"><img src={image.src} alt={image.caption} className="h-auto w-full object-contain" loading="lazy" /><figcaption className="border-t border-border p-4 text-base">{image.caption}</figcaption></figure>)}</div>;
+                  return <p key={index}>{block.text}</p>;
+                })}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-muted/60 py-16 md:py-20">
-        <div className="container">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.16em] text-primary">Our services</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-foreground md:text-4xl">A practical GEO program, built on SEO</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">We find where your organization can be clearer, more accessible, and more useful to both searchers and search systems.</p>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {services.map(({ icon: Icon, title, description }, index) => (
-              <article key={title} className="rounded-xl border border-border bg-background p-7 shadow-sm">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon size={24} /></div>
-                <p className="text-sm font-bold text-primary">0{index + 1}</p>
-                <h3 className="mt-1 font-heading text-xl font-bold text-foreground">{title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="seruds-case-study" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container max-w-6xl">
-          <div className="overflow-hidden rounded-2xl bg-navy text-navy-foreground shadow-xl">
-            <div className="grid gap-8 p-7 md:grid-cols-[1fr_auto] md:items-end md:p-10">
-              <div>
-                <p className="font-semibold uppercase tracking-[0.16em] text-primary">GEO case study · SERUDS India</p>
-                <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold text-white md:text-4xl">18,839 Google AI feature impressions in 28 days</h2>
-                <p className="mt-4 max-w-3xl leading-relaxed text-white/80">
-                  Ananya SEO has supported SERUDS India’s digital presence, website SEO, and Google Ad Grants activities for over 15 years. The supplied Search Console report records the organization’s visibility in Google’s generative AI search features during the period below.
-                </p>
-              </div>
-              <a href="https://serudsindia.org" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-white underline decoration-primary underline-offset-4">
-                Visit SERUDS India <ArrowRight size={17} />
-              </a>
+              {sectionIndex === sections.length - 1 && <Link to="/contact" className="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:brightness-110">Contact Ananya SEO Services – Bangalore <ArrowRight size={18} /></Link>}
             </div>
-            <div className="grid grid-cols-2 gap-px bg-white/10 md:grid-cols-4">
-              {[
-                { value: "18,839", label: "AI feature impressions" },
-                { value: "249", label: "Clicks from AI features" },
-                { value: "1.32%", label: "Average click-through rate" },
-                { value: "28 days", label: "Nov 23 – Dec 20, 2026" },
-              ].map((stat) => (
-                <div key={stat.label} className="bg-navy px-5 py-7 text-center md:px-7">
-                  <p className="font-heading text-3xl font-bold text-white md:text-4xl">{stat.value}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-            <p className="px-7 py-5 text-sm leading-relaxed text-white/65 md:px-10">
-              Source: Google Search Console Generative AI Performance report, as supplied in the case-study document. The document also reports 248 pages and 156 countries; those dimensions depend on the corresponding Search Console report. These figures describe Google generative AI search only—not independently measured ChatGPT, Gemini, or Perplexity performance.
-            </p>
-          </div>
-
-          <div className="mx-auto mt-16 max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.16em] text-primary">Observed examples</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-foreground md:text-4xl">SERUDS cited in Google AI search examples</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              These supplied screenshots capture example questions where SERUDS content or a SERUDS result appears as a source. They are illustrative snapshots, not a promise that the same answer will appear for every person or search.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-7 md:grid-cols-2">
-            {screenshotExamples.map((example) => (
-              <figure key={example.query} className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                <div className="flex min-h-[300px] items-center justify-center bg-white p-3 md:min-h-[380px]">
-                  <img src={example.src} alt={example.alt} className="max-h-[440px] w-full object-contain" loading="lazy" />
-                </div>
-                <figcaption className="border-t border-border p-5">
-                  <p className="font-heading font-bold text-foreground">{example.query}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{example.caption}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">Screenshots supplied by the client. Search results can vary by location, time, account, and query.</p>
-
-          <div className="mt-14 grid gap-8 rounded-xl border border-border bg-muted/50 p-7 md:grid-cols-2 md:p-9">
-            <div>
-              <h3 className="font-heading text-2xl font-bold text-foreground">What the example suggests</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">Useful, specific information can give people and search systems clearer ways to discover an organization. In the submitted report, some donation-guide pages also showed click-through rates between 3.16% and 11.11%.</p>
-            </div>
-            <div>
-              <h3 className="font-heading text-2xl font-bold text-foreground">Why clicks matter too</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">Visibility is only one part of the picture. For an NGO, a useful visit might lead someone to learn about a programme, donate, volunteer, or contact the organization. Track those outcomes alongside search impressions and clicks.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-muted/60 py-16 md:py-20">
-        <div className="container max-w-5xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.16em] text-primary">How we work</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-foreground md:text-4xl">Clear steps, no ranking promises</h2>
-          </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { n: "01", title: "Set a baseline", text: "Review the website and available search performance data." },
-              { n: "02", title: "Prioritize gaps", text: "Identify content, technical, expertise, and authority opportunities." },
-              { n: "03", title: "Improve key pages", text: "Make valuable information clearer, more useful, and accessible." },
-              { n: "04", title: "Measure & refine", text: "Monitor available data and adjust the work as evidence develops." },
-            ].map((step) => (
-              <div key={step.n} className="rounded-xl border border-border bg-background p-6">
-                <p className="font-heading text-3xl font-extrabold text-primary">{step.n}</p>
-                <h3 className="mt-3 font-heading text-lg font-bold text-foreground">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-20">
-        <div className="container max-w-4xl">
-          <div className="mb-9 text-center">
-            <p className="font-semibold uppercase tracking-[0.16em] text-primary">Frequently asked questions</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-foreground md:text-4xl">GEO questions, answered</h2>
-          </div>
-          <Accordion type="single" collapsible className="space-y-3">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={faq.question} value={`geo-faq-${index}`} className="rounded-lg border border-border bg-card px-5">
-                <AccordionTrigger className="text-left font-semibold text-foreground hover:text-primary">{faq.question}</AccordionTrigger>
-                <AccordionContent className="leading-relaxed text-muted-foreground">{faq.answer}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-
-      <section className="bg-primary py-16 text-center text-primary-foreground md:py-20">
-        <div className="container max-w-3xl">
-          <p className="mb-3 font-semibold uppercase tracking-[0.16em] text-primary-foreground/75">Start with the evidence</p>
-          <h2 className="font-heading text-3xl font-bold md:text-4xl">Find out how your website is showing up in AI search</h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-primary-foreground/85">We can review your existing SEO foundations, available Google Search Console data, and practical content opportunities for your organization.</p>
-          <a href="/contact" className="mt-8 inline-flex items-center gap-2 rounded-md bg-background px-6 py-3 font-semibold text-foreground transition hover:brightness-95">
-            Contact Ananya SEO <ArrowRight size={18} />
-          </a>
-        </div>
-      </section>
-
+          </section>
+        ))}
+      </main>
       <Footer />
     </div>
   );
 };
-
 export default GenerativeEngineOptimization;
